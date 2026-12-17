@@ -8,7 +8,8 @@
     "age105_open": "false",
     "run_virgin": "false",
     "run_spectrum_model": "false",
-    "run_goals": "false"
+    "run_goals": "false",
+    "run_tb": "false"
   },
   "HivFullAgeStratification": {
     "run_demographic_projection": "true",
@@ -19,7 +20,8 @@
     "age105_open": "false",
     "run_virgin": "false",    
     "run_spectrum_model": "false",
-    "run_goals": "false"
+    "run_goals": "false",
+    "run_tb": "false"
   },
   "HivCoarseAgeStratification": {
     "run_demographic_projection": "true",
@@ -30,7 +32,8 @@
     "age105_open": "false",
     "run_virgin": "false",
     "run_spectrum_model": "false",
-    "run_goals": "false"
+    "run_goals": "false",
+    "run_tb": "false"
   },
   "ChildModel": {
     "run_demographic_projection": "true",
@@ -41,7 +44,8 @@
     "age105_open": "false",
     "run_virgin": "false",
     "run_spectrum_model": "false",
-    "run_goals": "false"
+    "run_goals": "false",
+    "run_tb": "false"
   },
   "CoarseChildModel": {
     "run_demographic_projection": "true",
@@ -52,7 +56,8 @@
     "age105_open": "false",
     "run_virgin": "false",
     "run_spectrum_model": "false",
-    "run_goals": "false"
+    "run_goals": "false",
+    "run_tb": "false"
   },
   "Spectrum": {
     "run_demographic_projection": "true",
@@ -63,7 +68,8 @@
     "age105_open": "false",
     "run_virgin": "false",
     "run_spectrum_model": "true",
-    "run_goals": "false"
+    "run_goals": "false",
+    "run_tb": "false"
   },
   "Goals": {
     "run_demographic_projection": "true",
@@ -74,7 +80,8 @@
     "age105_open": "false",
     "run_virgin": "false",
     "run_spectrum_model": "true",
-    "run_goals": "true"
+    "run_goals": "true",
+    "run_tb": "false"
   },
   "GBD": {
     "run_demographic_projection": "true",
@@ -85,7 +92,8 @@
     "age105_open": "true",
     "run_virgin": "false",
     "run_spectrum_model": "false",
-    "run_goals": "false"
+    "run_goals": "false",
+    "run_tb": "false"
   },
   "GBDvirgin": {
     "run_demographic_projection": "true",
@@ -96,6 +104,19 @@
     "age105_open": "true",
     "run_virgin": "true",
     "run_spectrum_model": "false",
-    "run_goals": "false"
+    "run_goals": "false",
+    "run_tb": "false"
+  },
+  "TB": {
+    "run_demographic_projection": "true",
+    "run_hiv_simulation": "true",
+    "use_coarse_stratification": "false",
+    "run_child_model": "true",
+    "age10_adult": "false",
+    "age105_open": "false",
+    "run_virgin": "false",
+    "run_spectrum_model": "false",
+    "run_goals": "false",
+    "run_tb": "true"
   }
 }
