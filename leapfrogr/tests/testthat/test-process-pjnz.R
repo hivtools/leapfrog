@@ -65,6 +65,39 @@ test_that("process_pjnz use_coarse_age_groups changes HIV age stratification dim
   expect_equal(dim(pars_full$Sx),      dim(pars_coarse$Sx))
 })
 
+test_that("full-age HIV natural history uses each age's own Spectrum age group", {
+  ## Spectrum gives adult CD4 progression, mortality and initial CD4
+  ## distribution for 4 age groups: 15-24, 25-34, 35-44, 45+. Each
+  ## single-year age 15:80 must take the values of the group it falls in.
+  ## The coarse groups (15-16, 17-19, 20-24, 25-29, ..., 50+) nest inside
+  ## those 4 groups, so the coarse parameters give the expected value for
+  ## each single age.
+  pars_full   <- process_pjnz(bwa_pjnz, use_coarse_age_groups = FALSE)
+  pars_coarse <- process_pjnz(bwa_pjnz, use_coarse_age_groups = TRUE)
+
+  coarse_span <- c(2L, 3L, 5L, 5L, 5L, 5L, 5L, 5L, 31L)
+  coarse_start <- 15L + cumsum(coarse_span) - coarse_span
+  coarse_idx_for_age <- findInterval(15:80, coarse_start)
+
+  expect_equal(pars_full$cd4_mort,
+               pars_coarse$cd4_mort[, coarse_idx_for_age, ],
+               ignore_attr = TRUE)
+  expect_equal(pars_full$cd4_prog,
+               pars_coarse$cd4_prog[, coarse_idx_for_age, ],
+               ignore_attr = TRUE)
+  expect_equal(pars_full$cd4_initdist,
+               pars_coarse$cd4_initdist[, coarse_idx_for_age, ],
+               ignore_attr = TRUE)
+  expect_equal(pars_full$art_mort,
+               pars_coarse$art_mort[, , coarse_idx_for_age, ],
+               ignore_attr = TRUE)
+
+  ## And directly: a 50 year old must not get the 15-24 natural history
+  age <- function(a) a - 14L
+  expect_false(isTRUE(all.equal(pars_full$cd4_mort[, age(50), ],
+                                pars_full$cd4_mort[, age(20), ])))
+})
+
 test_that("process_pjnz extract_child_params adds child-specific parameters", {
   pars_adult <- process_pjnz(bwa_pmtct_pjnz)
   pars_child <- process_pjnz(bwa_pmtct_pjnz, extract_child_params = TRUE)
