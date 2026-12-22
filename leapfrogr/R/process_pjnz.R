@@ -1,7 +1,10 @@
 #' Prepare inputs from Spectrum PJNZ
 #'
 #' @param pjnz path to PJNZ file
-#' @param use_coarse_age_groups use the coarse age stratification
+#' @param use_coarse_age_groups If TRUE, produce adult HIV parameters for the
+#'  9 coarse HIV age groups (15-16, 17-19, 20-24, 25-29, 30-34, 35-39, 40-44,
+#'  45-49, 50+) used by `HivCoarseAgeStratification`. If FALSE, produce them
+#'  for single-year ages 15 to 80+.
 #' @param extract_child_params If TRUE, then child parameters required
 #'  to run the child model will be extracted. If FALSE, only adult parameters
 #'  will be extracted from the PJNZ.
