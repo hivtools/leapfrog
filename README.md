@@ -102,7 +102,7 @@ See the [development vignette](https://hivtools.github.io/leapfrog/articles/deve
 
 To run any of the tests you will need to generate test data. To do this you must have `R` installed, you'll have to change directories to `leapfrogr` and run
 
-```bash 
+```bash
 ./scripts/create_test_data.R
 ```
 
