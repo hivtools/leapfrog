@@ -84,10 +84,12 @@ process_pjnz_ha <- function(dat, pars, dim_vars, use_coarse_age_groups = FALSE) 
     stop("Incidence sex ratio not found")
   }
 
-  ## Hard coded to expand age groups 15-24, 25-34, 35-44, 45+ to
-  ## single-year ages 15:80.
-  ## Requires extension for coarse HIV age group stratification
-  idx_expand_full <- rep(1L, 66L)
+  ## Spectrum gives adult HIV natural history for 4 age groups: 15-24,
+  ## 25-34, 35-44, 45+. Map each model HIV age group onto the Spectrum
+  ## group it falls in.
+  ##   full:   single-year ages 15, 16, ..., 79, 80+ (66 ages)
+  ##   coarse: 15-16, 17-19, 20-24 | 25-29, 30-34 | 35-39, 40-44 | 45-49, 50+
+  idx_expand_full <- rep(1:4, times = c(10, 10, 10, 36))
   idx_expand_coarse <- rep(1:4, times = c(3, 2, 2, 2))
   idx_expand <- if (use_coarse_age_groups) idx_expand_coarse else idx_expand_full
 

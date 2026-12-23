@@ -69,7 +69,8 @@ for the list of available models. At the time of writing these are
 - `HivFullAgeStratification` - runs the demographic projection and HIV
   adult projection with single-year age groups
 - `HivCoarseAgeStratification` - runs the demographic projection and HIV
-  adult projection with 5-year age groups
+  adult projection with 9 coarse HIV age groups: 15-16, 17-19, 20-24,
+  25-29, 30-34, 35-39, 40-44, 45-49 and 50+
 - `ChildModel` - runs the demographic projection, single-year age
   stratified HIV adult projection and HIV child projection
 
@@ -107,8 +108,8 @@ Simulate adult ‘full’ age group (single-year age) model from 1970 to
 lsimF <- run_model(parameters, "HivFullAgeStratification", 1970:2030)
 ```
 
-You can also simulate a model with ‘coarse’ age group (5-year age
-groups). You need to first prepare the coarse age group parameters
+You can also simulate a model with ‘coarse’ HIV age groups (15-16,
+17-19, 20-24, 25-29, 30-34, 35-39, 40-44, 45-49 and 50+). You need to first prepare the coarse age group parameters
 
 ``` r
 params_coarse <- process_pjnz(pjnz, use_coarse_age_groups = TRUE)
