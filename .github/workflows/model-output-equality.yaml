@@ -100,68 +100,13 @@ jobs:
         run: |
           sudo apt-get install libhdf5-dev
           cmake -B build .
-          cmake --build build -- VERBOSE=1
+          cmake --build build
 
       - name: Cpp Model Output
         shell: bash
         working-directory: cpp_interface
         run: |
           ./build/simulate_model 61 "../leapfrogr/tests/testthat/testdata/${{ steps.select.outputs.PARAMS_H5 }}" ../model-outputs "${{ steps.select.outputs.CONFIGURATION }}"
-
-      - name: Diagnose environment (temporary)
-        if: always()
-        shell: bash
-        run: |
-          set -x
-          lscpu | grep -E "Model name|Flags" || true
-          g++ --version | head -1
-          g++ -Q --help=target | grep -E "^\s+-march=|^\s+-mtune=" || true
-          echo | g++ -dM -E -x c++ - | grep -E "__FMA__|__AVX2__|__AVX512F__|__OPTIMIZE__|FP_FAST_FMA" || true
-          dpkg --print-architecture; apt-config dump | grep -i variant || true
-          env | grep -iE "FLAGS|CMAKE|GLIBC" || true
-          cat ~/.R/Makevars || true
-          R CMD config CXX20FLAGS; R CMD config CXXFLAGS
-          ls -la leapfrogr/src/*.o leapfrogr/src/*.so || true
-          ldd leapfrogr/src/leapfrog.so || true
-          ldd cpp_interface/build/simulate_model || true
-          ls leapfrog-py/build 2>/dev/null | head || true
-
-      - name: Compare outputs numerically (temporary)
-        if: always()
-        shell: bash
-        working-directory: model-outputs
-        run: |
-          cat > /tmp/cmp.py <<'PY'
-          import itertools, h5py, numpy as np
-          files = {"cpp": "output.h5", "r": "r-output.h5", "py": "py-output.h5"}
-          data = {k: h5py.File(v, "r") for k, v in files.items()}
-          for a, b in itertools.combinations(files, 2):
-              print(f"===== {a} vs {b}")
-              for name in data[a]:
-                  x, y = data[a][name][()], data[b][name][()]
-                  if x.shape != y.shape:
-                      print(f"{name}: shape {x.shape} vs {y.shape}"); continue
-                  diff = np.abs(x.astype(float) - y.astype(float))
-                  n = int(np.count_nonzero(diff))
-                  if n == 0:
-                      continue
-                  rel = diff / np.maximum(np.abs(y.astype(float)), 1e-300)
-                  # time is the last axis in the R/C++ (column-major) layout, the first in h5py's view
-                  years = np.nonzero(diff.reshape(diff.shape[0], -1).max(axis=1))[0]
-                  print(f"{name}: n={n}/{diff.size} maxabs={diff.max():.3e} maxrel={np.nanmax(rel):.3e} first_year_idx={years.min()}")
-          PY
-          uv run --no-project --with h5py --with numpy python /tmp/cmp.py
-
-      - name: Upload diagnostics (temporary)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: model-outputs-${{ matrix.scenario }}
-          path: |
-            model-outputs/
-            leapfrogr/tests/testthat/testdata/${{ steps.select.outputs.PARAMS_H5 }}
-            cpp_interface/build/simulate_model
-            leapfrogr/src/leapfrog.so
 
       - name: Check equality
         shell: bash
