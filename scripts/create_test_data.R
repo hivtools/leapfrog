@@ -5,7 +5,28 @@
 ## and HIV parameters for both the adult and the child model.
 ## We also run leapfrog and save out the result for use in reference tests
 setwd("leapfrogr")
-devtools::load_all()
+
+## On R-devel, the `assignNativeRoutines()` that pkgload takes from
+## `loadNamespace()` calls `registerNativeSpecs()`, a function local to
+## `loadNamespace()`, so `load_all()` fails for compiled packages
+## (r-lib/pkgload#348). This script only needs exported functions, so
+## there we install into a temporary library and attach that instead.
+pkgload_can_load_compiled <- function() {
+  assign_routines <- pkgload:::assignNativeRoutines
+  !("registerNativeSpecs" %in% all.names(body(assign_routines))) ||
+    exists("registerNativeSpecs", envir = environment(assign_routines))
+}
+
+if (pkgload_can_load_compiled()) {
+  devtools::load_all()
+} else {
+  message("pkgload can't load compiled packages on this R (r-lib/pkgload#348), ",
+          "installing leapfrog to a temporary library instead")
+  lib <- tempfile("leapfrog-lib")
+  dir.create(lib)
+  install.packages(".", lib = lib, repos = NULL, type = "source")
+  library(leapfrog, lib.loc = lib)
+}
 
 # nolint start
 library(dplyr)
