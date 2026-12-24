@@ -35,6 +35,15 @@ void run_initial_year_calculations(
     }
   }
 
+  // initialise TB example output (placeholder until the TB model is implemented)
+  if constexpr (ModelVariant::run_tb) {
+    for (int s = 0; s < SS::NS; ++s) {
+      for (int a = 0; a < SS::pAG; ++a) {
+        initial_state.tb.tb_example_output(a, s) = pars.tb.tb_example_input(a, s, t0);
+      }
+    }
+  }
+
   // Initialise births and deaths in initial year. This involves some
   // approximations because the model does not conduct a full
   // cohort component projection for this step.

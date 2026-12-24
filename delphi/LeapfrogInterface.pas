@@ -922,6 +922,40 @@ end;
 
 {$ALIGN 8}
 type
+  LeapfrogTBParamsView = record
+  private
+    tbExampleInput: PDouble;
+    tbExampleInputLength: Integer;
+end;
+
+type
+  LeapfrogTBParams = class
+  public
+    tbExampleInput: TGBFixedArray<Double>;
+    function getView(): LeapfrogTBParamsView;
+    procedure writeToDisk(dir: string);
+    Destructor Destroy; override;
+end;
+
+{$ALIGN 8}
+type
+  LeapfrogTBStateView = record
+  private
+    tbExampleOutput: PDouble;
+    tbExampleOutputLength: Integer;
+end;
+
+type
+  LeapfrogTBState = class
+  public
+    tbExampleOutput: TGBFixedArray<Double>;
+    function getView(): LeapfrogTBStateView;
+    procedure writeToDisk(dir: string);
+    Destructor Destroy; override;
+end;
+
+{$ALIGN 8}
+type
   LeapfrogParams = record
   private
     demproj: ^LeapfrogDemProjParamsView;
@@ -930,6 +964,7 @@ type
     spectrum: ^LeapfrogSpectrumParamsView;
     goals: ^LeapfrogGoalsParamsView;
     virgin: ^LeapfrogVirginParamsView;
+    tb: ^LeapfrogTBParamsView;
   public
     procedure SetDemProjParams(const demprojParams: LeapfrogDemProjParamsView);
     procedure SetHivAdultParams(const hivadultParams: LeapfrogHivAdultParamsView);
@@ -937,6 +972,7 @@ type
     procedure SetSpectrumParams(const spectrumParams: LeapfrogSpectrumParamsView);
     procedure SetGoalsParams(const goalsParams: LeapfrogGoalsParamsView);
     procedure SetVirginParams(const virginParams: LeapfrogVirginParamsView);
+    procedure SetTBParams(const tbParams: LeapfrogTBParamsView);
 end;
 
 {$ALIGN 8}
@@ -949,6 +985,7 @@ type
     spectrum: ^LeapfrogSpectrumStateView;
     goals: ^LeapfrogGoalsStateView;
     virgin: ^LeapfrogVirginStateView;
+    tb: ^LeapfrogTBStateView;
   public
     procedure SetDemProjState(const demprojState: LeapfrogDemProjStateView);
     procedure SetHivAdultState(const hivadultState: LeapfrogHivAdultStateView);
@@ -956,6 +993,7 @@ type
     procedure SetSpectrumState(const spectrumState: LeapfrogSpectrumStateView);
     procedure SetGoalsState(const goalsState: LeapfrogGoalsStateView);
     procedure SetVirginState(const virginState: LeapfrogVirginStateView);
+    procedure SetTBState(const tbState: LeapfrogTBStateView);
 end;
 
 type TCallbackFunction = procedure(Msg: PAnsiChar); stdcall;
@@ -1759,6 +1797,30 @@ begin;
   Result.hArtpopVirginLength := hArtpopVirgin.GetLength();
 end;
 
+destructor LeapfrogTBParams.Destroy;
+begin;
+  tbExampleInput.Free;
+  inherited;
+end;
+
+destructor LeapfrogTBState.Destroy;
+begin;
+  tbExampleOutput.Free;
+  inherited;
+end;
+
+function LeapfrogTBParams.getView(): LeapfrogTBParamsView;
+begin;
+  Result.tbExampleInput := PDouble(tbExampleInput.data);
+  Result.tbExampleInputLength := tbExampleInput.GetLength();
+end;
+
+function LeapfrogTBState.getView(): LeapfrogTBStateView;
+begin;
+  Result.tbExampleOutput := PDouble(tbExampleOutput.data);
+  Result.tbExampleOutputLength := tbExampleOutput.GetLength();
+end;
+
 procedure LeapfrogDemProjParams.writeToDisk(dir: string);
 begin;
   if not DirectoryExists(dir) then
@@ -2011,6 +2073,20 @@ begin;
   hArtpopVirgin.WriteToDisk(IncludeTrailingPathDelimiter(dir) +  'hArtpopVirgin');
 end;
 
+procedure LeapfrogTBParams.writeToDisk(dir: string);
+begin;
+  if not DirectoryExists(dir) then
+    ForceDirectories(dir);
+  tbExampleInput.WriteToDisk(IncludeTrailingPathDelimiter(dir) +  'tbExampleInput');
+end;
+
+procedure LeapfrogTBState.writeToDisk(dir: string);
+begin;
+  if not DirectoryExists(dir) then
+    ForceDirectories(dir);
+  tbExampleOutput.WriteToDisk(IncludeTrailingPathDelimiter(dir) +  'tbExampleOutput');
+end;
+
 procedure LeapfrogParams.SetDemProjParams(const demprojParams: LeapfrogDemProjParamsView);
 begin
   demproj := @demprojParams;
@@ -2069,6 +2145,16 @@ end;
 procedure LeapfrogState.SetVirginState(const virginState: LeapfrogVirginStateView);
 begin
   virgin := @virginState;
+end;
+
+procedure LeapfrogParams.SetTBParams(const tbParams: LeapfrogTBParamsView);
+begin
+  tb := @tbParams;
+end;
+
+procedure LeapfrogState.SetTBState(const tbState: LeapfrogTBStateView);
+begin
+  tb := @tbState;
 end;
 
 end.

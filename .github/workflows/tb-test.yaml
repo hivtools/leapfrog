@@ -1,0 +1,14 @@
+name: tb test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    uses: ./.github/workflows/py-package-test.yaml
+    with:
+      package_dir: tb
+      import_name: leapfrog_tb
